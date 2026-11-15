@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#080e18"><title>Afterglow — Firework studio</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body data-workspace="design">
+<header class="app-header">
+ <a class="brand" href="./">afterglow<span aria-hidden="true">✳</span></a>
+ <nav class="workspace-tabs" aria-label="Workspace">
+  <button data-panel="design" aria-pressed="true">Design</button>
+  <button data-panel="box" aria-pressed="false">Firework box</button>
+  <button data-panel="show" aria-pressed="false">Show</button>
+ </nav>
+ <div class="header-actions"><button id="sound" aria-pressed="false">Sound off</button><button id="expand">Full screen</button></div>
+</header>
+<main>
+ <div class="viewing-area">
+  <section class="sky" aria-label="Live firework preview">
+   <canvas id="sky"></canvas>
+   <div class="view-controls"><label for="location">View</label><select id="location"><option value="lake">Lakeside</option><option value="rooftop">Rooftop</option><option value="hills">Distant hills</option></select><label for="distance">Distance</label><input id="distance" type="range" min="100" max="800" step="50" value="250"><output id="distance-value">250 m</output></div>
+   <div class="sky-title"><h1>Preview your<br>firework.</h1><p>Choose a shell and send it skyward.</p></div>
+   <div class="sky-bottom"><span id="count">Ready when you are</span><div class="preview-actions"><button id="replay" disabled>Replay last</button><button class="launch primary" id="launch">Preview firework</button></div></div>
+  </section>
+  <section class="show-dock" aria-label="Show timeline" hidden>
+   <div class="timeline-heading"><div class="show-title"><label for="show-name">Show name</label><input type="text" id="show-name" maxlength="48" placeholder="Untitled show"></div><span id="draft-state">Draft saved</span><button id="save-show">Save show</button></div>
+   <div class="timeline-toolbar"><div class="transport"><button id="play-show" class="primary">Play show</button><button id="stop-show" disabled>Reset</button><output id="show-clock">0.0 / 20 s</output></div><div class="history-controls"><button id="undo-cue" disabled>Undo</button><button id="redo-cue" disabled>Redo</button></div></div>
+   <div class="timeline-scroll"><div id="timeline" aria-label="Timeline with left, center and right launch lanes"><div class="ruler" id="timeline-ruler" title="Click to set the insertion time"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20 s</span></div><div id="lanes"></div><div id="insertion-line"><span>Add here</span></div><div id="playhead"></div></div></div>
+   <div class="timeline-footer"><span id="cue-count">No cues yet</span><span>Drag to move. Arrow keys adjust timing and position.</span><button id="arrange">Choose firework</button></div>
+  </section>
+ </div>
+ <aside class="workbench" aria-label="Firework controls"><div class="panel-scroll">
+  <div id="design-panel"><div class="panel-heading"><h2>Your firework</h2><span id="shell-name">Chrysanthemum</span></div>
+<section class="controls-section"><h3>Shell</h3><div class="shells" id="shells"></div><p class="help" id="shell-help"></p></section>
+<section class="controls-section">
+ <div class="row"><h3>Colors</h3><button id="color-mode" aria-pressed="false" aria-controls="secondary-row">Color fade</button></div>
+ <p class="color-heading" id="spark-label">Spark color</p>
+ <div class="color-palette" id="palette" role="group" aria-labelledby="spark-label"></div>
+ <div class="row color-details"><span id="color-name">Amber</span><label class="custom-color">Custom spark color <input id="custom-color" type="color" value="#ffb44b"></label></div>
+ <div id="secondary-row" hidden>
+  <div class="row color-details"><h4 id="fade-label">Fade to</h4><span id="fade-name"></span></div>
+  <div class="color-palette" id="fade-palette" role="group" aria-labelledby="fade-label"></div>
+ </div>
+</section>
+<section class="controls-section"><h3>Flight & bloom</h3><label class="slider-label" for="spread">Spread <output id="spread-value">Medium</output></label><input id="spread" type="range" min="0.6" max="1.3" step="0.05" value="1"><label class="slider-label" for="height">Burst height <output id="height-value">High</output></label><input id="height" type="range" min="0.3" max="0.65" step="0.05" value="0.55"><label class="slider-label" for="density">Spark density <output id="density-value">180</output></label><input id="density" type="range" min="80" max="320" step="20" value="180"><label class="slider-label" for="duration">Burn time <output id="duration-value">3.2 s</output></label><input id="duration" type="range" min="2" max="5" step="0.2" value="3.2"></section>
+<section class="controls-section"><div class="row"><h3>Second act</h3><button id="add-stage">Add burst</button></div><p class="help">Time each extra burst from the first explosion.</p><div id="stages"></div></section><section class="controls-section"><h3>Write in the sky</h3><label for="sky-text">Your message</label><input id="sky-text" type="text" maxlength="24" placeholder="Make a wish" autocomplete="off"><label for="text-mode">Reveal</label><select id="text-mode"><option value="whole">Whole message</option><option value="letters">Letter by letter</option></select><button id="use-text">Use this message</button><p class="help" id="text-status">Up to 24 characters. Letters turn into sparks.</p></section><details id="drawing"><summary>Draw a custom shape <span>＋</span></summary><p class="help">Draw inside the shell, or start with a shape.</p><canvas id="editor" width="600" height="600" aria-label="Draw a custom firework. Shape presets are available below."></canvas><div class="presets"><button data-shape="ring">Ring</button><button data-shape="heart">Heart</button><button data-shape="star">Star</button><button id="undo" aria-label="Undo last stroke">Undo</button><button id="clear">Clear</button></div></details>
+<section class="save-design"><label for="design-name">Firework name</label><input type="text" id="design-name" maxlength="48" placeholder="My golden hour"><div class="row"><button id="save-firework">Save to box</button><button id="add-current">Add to show</button></div></section></div>
+  <div id="box-panel" hidden><div class="panel-heading"><h2>Firework box</h2><span id="box-count"></span></div><p class="help">Your saved recipes, ready for another night.</p><div id="firework-box"></div></div>
+  <div id="show-panel" hidden>
+   <div class="panel-heading"><h2>Build your show</h2><span>20 seconds</span></div>
+   <section class="controls-section"><h3>Add a firework</h3><label for="cue-source">Recipe</label><select id="cue-source"></select><div id="recipe-summary"></div>
+    <div class="placement-row"><div><label for="insert-time">Launch at</label><div class="unit-input"><input id="insert-time" type="number" min="0" max="18.4" step="0.1" value="0"><span>s</span></div></div><div><label for="insert-position">Position</label><select id="insert-position"><option value="0.25">Left</option><option value="0.5" selected>Center</option><option value="0.75">Right</option></select></div></div>
+    <button id="add-saved-cue" class="wide-button">Add to timeline</button><p class="help">Click an empty track to place the chosen recipe there. A shell bursts 1.55 seconds after launch.</p>
+   </section>
+   <div id="cue-editor"></div>
+   <details class="show-files"><summary>Saved shows & files</summary><label for="saved-shows">Saved shows</label><div class="row"><select id="saved-shows"></select><button id="load-show">Load</button></div><div class="file-actions"><button id="save-copy">Save a copy</button><button id="new-show">New show</button></div><div class="file-actions"><button id="export-show">Download</button><label class="file-button">Import<input id="import-show" type="file" accept="application/json,.json"></label></div><p class="help">Drafts save in this browser. Download a show to keep a portable copy.</p></details>
+  </div>
+ </div><div class="status-bar"><p id="message" role="status">Choose a shell, then preview it in the sky.</p></div></aside>
+</main>
+<script src="app.js"></script><script src="studio.js"></script>
+</body></html>
